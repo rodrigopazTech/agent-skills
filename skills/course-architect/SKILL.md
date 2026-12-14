@@ -21,10 +21,10 @@ Esta skill guía al agente para diseñar repositorios de cursos y preparar clase
 
 1. **Fuentes oficiales primero:** Antes de escribir código o explicar una API/CLI, investiga siempre la documentación oficial o el repositorio oficial vigente. Nunca asumas que un comando, flag, modelo o estructura de respuesta sigue igual que en versiones anteriores.
 2. **Verificación real en vivo (Cero código roto):** Todo ejemplo práctico (script `.py`, `Dockerfile`, manifiesto YAML de Kubernetes, comando CLI) debe ejecutarse o validarse contra las versiones reales instaladas en el entorno antes de dar la clase por terminada. Si aparecen deprecaciones, warnings o cambios de formato, documéntalos y corrígelos.
-3. **Estándar pedagógico `QUÉ / CÓMO / POR QUÉ`:** Los comentarios en los archivos de código o configuración NO deben repetir lo obvio. Cada bloque conceptual debe explicarse como una mini-clase clara respondiendo:
-   - **QUÉ** hace el bloque.
-   - **CÓMO** se escribe/invoca en la versión vigente.
-   - **POR QUÉ** existe a nivel arquitectónico (qué problema resuelve y qué pasaría si se hiciera distinto).
+3. **Narrativa con Intención (`PROPÓSITO / POR QUÉ / PARA QUÉ / BENEFICIO`):** Nunca expliques código de forma mecánica ("aquí hay un `if`", "aquí llamamos una función"). Tanto los comentarios del código como los puntos de `guion.md` deben transmitir la **intención arquitectónica** y el **beneficio práctico** de cada pieza, respondiendo:
+   - **QUÉ / CÓMO:** qué hace el bloque y cómo se escribe en la versión vigente.
+   - **POR QUÉ y PARA QUÉ:** qué problema real resuelve cada línea y cada parámetro (ej. `if not os.getenv(...)` para validar antes de fallar a mitad de ejecución; `timeout` para no quedar colgado; `max_retries` para tolerar fallos de red; inspeccionar la respuesta para ver qué devolvió realmente el sistema y no ir a ciegas).
+   - **ANALOGÍA CONCRETA:** conectar el concepto técnico con una imagen mental clara (ej. *el modelo es el cerebro, `create_deep_agent` es el cuerpo del robot que le da manos y memoria, `invoke()` es la orden que hace reaccionar al robot*).
 4. **Aprender enseñando:** Resalta las decisiones de diseño, los errores típicos de producción y las preguntas clave que ayudan tanto al alumno como al instructor a dominar profundamente el tema.
 
 ---
